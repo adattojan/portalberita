@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Berita & Informasi - Desa Adat Tojan</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display (untuk sentuhan elegan/tradisional) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        terracotta: {
+                            DEFAULT: '#9E3A26',
+                            dark: '#7A2818',
+                            light: '#B84D37',
+                        },
+                        gold: {
+                            DEFAULT: '#C9963B',
+                            dark: '#A67828',
+                            light: '#E3B964',
+                        },
+                        cream: {
+                            DEFAULT: '#FAF7F2',
+                            dark: '#EFEAE1',
+                        },
+                        charcoal: {
+                            DEFAULT: '#24211E',
+                            light: '#3A3531',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Ornamen garis batas bernuansa emas & terracotta */
+        .bali-border-bottom {
+            border-bottom: 3px solid transparent;
+            border-image: linear-gradient(90deg, #9E3A26 0%, #C9963B 50%, #9E3A26 100%) 1;
+        }
+        /* Pola latar halus untuk nuansa tradisional */
+        .bg-bali-pattern {
+            background-color: #FAF7F2;
+            background-image: radial-gradient(#C9963B 0.6px, transparent 0.6px), radial-gradient(#9E3A26 0.6px, #FAF7F2 0.6px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+            background-attachment: fixed;
+            opacity: 1;
+        }
+        /* Animasi modal */
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(16px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .modal-animate {
+            animation: modalFadeIn 0.25s ease-out forwards;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #EFEAE1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #9E3A26;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7A2818;
+        }
+    </style>
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased overflow-x-hidden selection:bg-terracotta selection:text-white">
+
+    <p id="statusMuat" role="status" class="bg-gold-light text-charcoal text-sm text-center py-2 px-4">Memuat data...</p>
+
+    <!-- 1. HEADER / NAVBAR -->
+    <header class="sticky top-0 z-40 bg-charcoal/95 backdrop-blur-md text-cream shadow-lg bali-border-bottom">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo & Nama Desa Adat -->
+                <a href="#beranda" class="flex items-center gap-3 group shrink-0">
+                    <!-- Inline SVG Lambang Candra/Bunga Teratai Bali -->
+                    <div class="w-11 h-11 rounded-full bg-gradient-to-br from-terracotta to-gold p-0.5 shadow-md group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full rounded-full bg-charcoal flex items-center justify-center">
+                            <svg class="w-7 h-7 text-gold-light" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2C12 2 14.5 6.5 14.5 9.5C14.5 10.9 13.4 12 12 12C10.6 12 9.5 10.9 9.5 9.5C9.5 6.5 12 2 12 2ZM12 22C12 22 9.5 17.5 9.5 14.5C9.5 13.1 10.6 12 12 12C13.4 12 14.5 13.1 14.5 14.5C14.5 17.5 12 22 12 22ZM2 12C2 12 6.5 9.5 9.5 9.5C10.9 9.5 12 10.6 12 12C12 13.4 10.9 14.5 9.5 14.5C6.5 14.5 2 12 2 12ZM22 12C22 12 17.5 14.5 14.5 14.5C13.1 14.5 12 13.4 12 12C12 10.6 13.1 9.5 14.5 9.5C17.5 9.5 22 12 22 12ZM12 9C13.66 9 15 10.34 15 12C15 13.66 13.66 15 12 15C10.34 15 9 13.66 9 12C9 10.34 10.34 9 12 9Z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="block font-serif text-lg sm:text-xl font-bold tracking-wide text-gold-light leading-tight">Desa Adat Tojan</span>
+                        <span class="block text-[11px] uppercase tracking-[0.2em] text-cream/70">Blahbatuh • Gianyar, Bali</span>
+                    </div>
+                </a>
+
+                <!-- Menu Navigasi Desktop -->
+                <nav class="hidden lg:flex items-center space-x-1">
+                    <a href="#beranda" class="px-3 py-2 rounded-lg text-sm font-medium text-cream hover:text-gold-light hover:bg-white/5 transition-colors">Beranda</a>
+                    <a href="#banjar" class="px-3 py-2 rounded-lg text-sm font-medium text-cream hover:text-gold-light hover:bg-white/5 transition-colors">Banjar</a>
+                    <a href="#pura" class="px-3 py-2 rounded-lg text-sm font-medium text-cream hover:text-gold-light hover:bg-white/5 transition-colors">Pura & Parahyangan</a>
+                    <a href="#subak" class="px-3 py-2 rounded-lg text-sm font-medium text-cream hover:text-gold-light hover:bg-white/5 transition-colors">Subak</a>
+                    <a href="#berita" class="px-3 py-2 rounded-lg text-sm font-medium text-cream hover:text-gold-light hover:bg-white/5 transition-colors">Berita</a>
+                    <a href="#kegiatan" class="px-3 py-2 rounded-lg text-sm font-medium text-cream hover:text-gold-light hover:bg-white/5 transition-colors">Kegiatan</a>
+                    <a href="#jadwal" class="px-3 py-2 rounded-lg text-sm font-medium text-cream hover:text-gold-light hover:bg-white/5 transition-colors">Jadwal Adat</a>
+                    <a href="#keuangan" class="px-3 py-2 rounded-lg text-sm font-medium text-cream hover:text-gold-light hover:bg-white/5 transition-colors">Keuangan</a>
+                    <a href="#kontak" class="px-3 py-2 rounded-lg text-sm font-medium text-cream hover:text-gold-light hover:bg-white/5 transition-colors">Kontak</a>
+                </nav>
+
+                <!-- Kolom Pencarian & Tombol Mobile -->
+                <div class="flex items-center gap-3">
+                    <div class="relative hidden sm:block">
+                        <input 
+                            type="text" 
+                            id="searchInput"
+                            placeholder="Cari berita desa..." 
+                            class="w-44 md:w-56 pl-9 pr-4 py-2 rounded-full bg-charcoal-light border border-gold/30 text-sm text-cream placeholder-cream/50 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all"
+                        >
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gold/70 text-xs"></i>
+                    </div>
+                    
+                    <button id="mobileMenuBtn" class="lg:hidden p-2.5 rounded-lg text-cream hover:bg-white/10 focus:outline-none" aria-label="Buka Menu">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-charcoal border-t border-white/10 px-4 pt-3 pb-5 space-y-2 shadow-xl">
+            <div class="relative sm:hidden mb-3">
+                <input 
+                    type="text" 
+                    id="searchInputMobile"
+                    placeholder="Cari berita desa..." 
+                    class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-charcoal-light border border-gold/30 text-sm text-cream placeholder-cream/50 focus:outline-none focus:border-gold"
+                >
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gold/70 text-xs"></i>
+            </div>
+            <a href="#beranda" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-cream hover:bg-terracotta/30 hover:text-gold-light">Beranda</a>
+            <a href="#banjar" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-cream hover:bg-terracotta/30 hover:text-gold-light">4 Banjar Adat</a>
+            <a href="#pura" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-cream hover:bg-terracotta/30 hover:text-gold-light">Pura & Parahyangan</a>
+            <a href="#subak" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-cream hover:bg-terracotta/30 hover:text-gold-light">Subak & Palemahan</a>
+            <a href="#berita" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-cream hover:bg-terracotta/30 hover:text-gold-light">Berita & Info</a>
+            <a href="#kegiatan" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-cream hover:bg-terracotta/30 hover:text-gold-light">Kegiatan Adat</a>
+            <a href="#jadwal" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-cream hover:bg-terracotta/30 hover:text-gold-light">Jadwal Adat</a>
+            <a href="#keuangan" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-cream hover:bg-terracotta/30 hover:text-gold-light">Laporan Keuangan</a>
+            <a href="#kontak" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-cream hover:bg-terracotta/30 hover:text-gold-light">Kontak</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION (Berita Utama / Sorotan) -->
+    <section id="beranda" class="relative min-h-[540px] lg:min-h-[600px] flex items-center bg-charcoal overflow-hidden">
+        <!-- Background Image dengan fallback -->
+        <img id="heroGambar" src="" 
+            alt="Suasana Pura Desa Adat Tojan"
+            onerror="this.src='https://placehold.co/1920x800/24211E/C9963B?text=Desa+Adat+Tojan+Bali'"
+            class="absolute inset-0 w-full h-full object-cover opacity-45 scale-105"
+        >
+        <!-- Gradient Overlay bernuansa Terracotta & Charcoal -->
+        <div class="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/80 to-terracotta/40"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-terracotta/90 border border-gold/40 text-gold-light text-xs font-semibold uppercase tracking-wider mb-5 shadow-md">
+                    <span class="w-2 h-2 rounded-full bg-gold-light animate-pulse"></span>
+                    Sorotan Utama • Pengumuman Adat
+                </div>
+                <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-5" id="heroJudul"></h1>
+                <p class="text-cream/85 text-base sm:text-lg leading-relaxed mb-7" id="heroTeks"></p>
+                
+                <div class="flex flex-wrap items-center gap-4 text-sm text-cream/80 mb-8">
+                    <span class="flex items-center gap-2 bg-charcoal/60 px-3 py-1.5 rounded-lg border border-white/10">
+                        <i class="fa-regular fa-calendar text-gold-light"></i>
+                        <span id="heroTanggal"></span>
+                    </span>
+                    <span class="flex items-center gap-2 bg-charcoal/60 px-3 py-1.5 rounded-lg border border-white/10">
+                        <i class="fa-solid fa-location-dot text-gold-light"></i>
+                        <span id="heroLokasi"></span>
+                    </span>
+                </div>
+
+                <div class="flex flex-wrap gap-4">
+                    <button 
+                        id="heroBtn" 
+                        class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-terracotta to-terracotta-light hover:from-terracotta-dark hover:to-terracotta text-white font-semibold shadow-lg shadow-terracotta/30 transition-all hover:-translate-y-0.5"
+                    >
+                        Baca Selengkapnya
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <a 
+                        href="#jadwal" 
+                        class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-gold/40 text-gold-light font-semibold transition-all"
+                    >
+                        <i class="fa-regular fa-calendar-check"></i>
+                        Lihat Jadwal Adat
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. BAGIAN PROFIL SINGKAT & STATISTIK RINGKAS -->
+    <section id="profil" class="relative -mt-10 z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-2xl shadow-xl border border-gold/20 p-6 sm:p-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5">
+                    <span class="text-xs font-bold uppercase tracking-widest text-terracotta block mb-1">Profil Singkat</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mb-3" id="profilJudul"></h2>
+                    <p class="text-charcoal/75 text-sm leading-relaxed" id="profilTeks"></p>
+                </div>
+                <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div class="bg-cream rounded-xl p-4 text-center border border-gold/15 hover:border-terracotta/40 transition-colors">
+                        <div class="w-10 h-10 mx-auto rounded-full bg-terracotta/10 text-terracotta flex items-center justify-center mb-2">
+                            <i class="fa-solid fa-house-chimney"></i>
+                        </div>
+                        <div class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">4</div>
+                        <div class="text-xs font-medium text-charcoal/70 mt-0.5">Banjar Adat</div>
+                    </div>
+                    <div class="bg-cream rounded-xl p-4 text-center border border-gold/15 hover:border-terracotta/40 transition-colors">
+                        <div class="w-10 h-10 mx-auto rounded-full bg-gold/15 text-gold-dark flex items-center justify-center mb-2">
+                            <i class="fa-solid fa-gopuram"></i>
+                        </div>
+                        <div class="font-serif text-2xl sm:text-3xl font-bold text-charcoal" id="jmlDiemong">6</div>
+                        <div class="text-xs font-medium text-charcoal/70 mt-0.5">Pura Diemong Krama</div>
+                    </div>
+                    <div class="bg-cream rounded-xl p-4 text-center border border-gold/15 hover:border-terracotta/40 transition-colors">
+                        <div class="w-10 h-10 mx-auto rounded-full bg-terracotta/10 text-terracotta flex items-center justify-center mb-2">
+                            <i class="fa-solid fa-om"></i>
+                        </div>
+                        <div class="font-serif text-2xl sm:text-3xl font-bold text-charcoal" id="jmlLain">7</div>
+                        <div class="text-xs font-medium text-charcoal/70 mt-0.5">Pura Lain / Wewidangan</div>
+                    </div>
+                    <div class="bg-cream rounded-xl p-4 text-center border border-gold/15 hover:border-terracotta/40 transition-colors">
+                        <div class="w-10 h-10 mx-auto rounded-full bg-gold/15 text-gold-dark flex items-center justify-center mb-2">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <div class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">2</div>
+                        <div class="text-xs font-medium text-charcoal/70 mt-0.5">Subak Utama</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="jarakBeranda" class="h-16"></div>
+
+    <!-- 3B. BAGIAN 4 BANJAR ADAT -->
+    <section id="banjar" class="pt-16 pb-8 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-terracotta block mb-1.5">Wewidangan Desa</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mb-3">4 Banjar Adat Tojan</h2>
+                <p class="text-charcoal/75 text-sm sm:text-base">Kesatuan krama Desa Adat Tojan terbagi dalam empat banjar adat yang saling bersinergi dalam suka maupun duka.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="bg-white rounded-2xl p-6 border border-gold/20 shadow-sm hover:shadow-lg hover:border-terracotta/40 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-terracotta/10 text-terracotta flex items-center justify-center text-xl mb-4 group-hover:bg-terracotta group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-landmark"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-charcoal mb-1">Br. Tegal</h3>
+                    <p class="text-xs text-charcoal/70 leading-relaxed">Aktif dalam kegiatan ngayah parahyangan, pelestarian seni tabuh, serta gotong royong kebersihan wewidangan.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border border-gold/20 shadow-sm hover:shadow-lg hover:border-terracotta/40 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-gold/15 text-gold-dark flex items-center justify-center text-xl mb-4 group-hover:bg-gold group-hover:text-charcoal transition-colors">
+                        <i class="fa-solid fa-landmark"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-charcoal mb-1">Br. Pindo</h3>
+                    <p class="text-xs text-charcoal/70 leading-relaxed">Menjunjung tinggi tradisi menyama braya dengan sinergi kuat antara krama lingsir dan yowana banjar.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border border-gold/20 shadow-sm hover:shadow-lg hover:border-terracotta/40 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-terracotta/10 text-terracotta flex items-center justify-center text-xl mb-4 group-hover:bg-terracotta group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-landmark"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-charcoal mb-1">Br. Kanginan</h3>
+                    <p class="text-xs text-charcoal/70 leading-relaxed">Berperan aktif dalam pengamanan adat, koordinasi pecalang, serta kegiatan sosial kemasyarakatan.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border border-gold/20 shadow-sm hover:shadow-lg hover:border-terracotta/40 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-gold/15 text-gold-dark flex items-center justify-center text-xl mb-4 group-hover:bg-gold group-hover:text-charcoal transition-colors">
+                        <i class="fa-solid fa-landmark"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-charcoal mb-1">Br. Kelodan</h3>
+                    <p class="text-xs text-charcoal/70 leading-relaxed">Pusat kegiatan seni tari klasik, pelatihan banten jejaitan, serta pemberdayaan krama istri adat.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3C. BAGIAN PURA & PARAHYANGAN -->
+    <section id="pura" class="py-16 lg:py-20 bg-cream-dark/50 border-y border-gold/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-terracotta block mb-1.5">Parahyangan Desa Adat</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Pura & Parahyangan</h2>
+                    <p class="text-sm text-charcoal/75 mt-2 max-w-2xl">Daftar tempat suci yang diemong oleh Krama Desa Adat Tojan maupun pura penunjang serta subak di wewidangan desa.</p>
+                </div>
+
+                <!-- Tab Filter Pura -->
+                <div class="flex flex-wrap gap-2" id="puraFilters">
+                    <button data-pura-filter="Semua" class="pura-btn px-4 py-2 rounded-full text-sm font-semibold bg-terracotta text-white shadow-sm transition-all">Semua (13)</button>
+                    <button data-pura-filter="Diemong Krama Desa Adat" class="pura-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-charcoal hover:bg-terracotta/10 border border-gold/25 transition-all">Diemong Krama (6)</button>
+                    <button data-pura-filter="Pura Lain / Wewidangan" class="pura-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-charcoal hover:bg-terracotta/10 border border-gold/25 transition-all">Pura Lain / Wewidangan (7)</button>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Pura -->
+            <div id="puraGrid" class="space-y-10">
+                <!-- Diisi secara dinamis oleh JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D. BAGIAN SUBAK & PALEMAHAN -->
+    <section id="subak" class="py-16 lg:py-20 bg-white border-b border-gold/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-terracotta block mb-1.5">Palemahan Desa Adat</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mb-3">Subak & Palemahan</h2>
+                <p class="text-charcoal/75 text-sm sm:text-base">
+                    Sistem pengairan tradisional (<em>Subak</em>) di Desa Adat Tojan, Kecamatan Blahbatuh, Kabupaten Gianyar terbagi menjadi <strong>2 Subak Utama</strong> yang menjadi penopang ketahanan pangan dan harmoni alam krama.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Kartu 1: Subak Udu -->
+                <div class="bg-cream rounded-2xl p-6 sm:p-8 border border-gold/25 shadow-sm hover:shadow-lg hover:border-terracotta/40 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-4 mb-5">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 rounded-2xl bg-terracotta/10 text-terracotta flex items-center justify-center text-2xl shrink-0 border border-terracotta/20">
+                                    <i class="fa-solid fa-water"></i>
+                                </div>
+                                <div>
+                                    <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-terracotta mb-0.5">Subak Utama • 4 Gabungan</span>
+                                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Subak Udu</h3>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-terracotta text-white shadow-sm shrink-0">4 Subak/Tempek</span>
+                        </div>
+                        <p class="text-sm text-charcoal/80 leading-relaxed mb-6">
+                            <strong>Subak Udu</strong> merupakan gabungan dari 4 subak/tempek yang bersinergi dalam pengelolaan saluran irigasi, pola tanam, serta pelaksanaan upacara pertanian di wewidangan Desa Adat Tojan.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="bg-white rounded-xl p-3.5 border border-gold/20 flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-terracotta/10 text-terracotta flex items-center justify-center text-xs font-bold">1</span>
+                                <span class="font-semibold text-sm text-charcoal">Subak Udu</span>
+                            </div>
+                            <div class="bg-white rounded-xl p-3.5 border border-gold/20 flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-terracotta/10 text-terracotta flex items-center justify-center text-xs font-bold">2</span>
+                                <span class="font-semibold text-sm text-charcoal">Subak Sangku</span>
+                            </div>
+                            <div class="bg-white rounded-xl p-3.5 border border-gold/20 flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-terracotta/10 text-terracotta flex items-center justify-center text-xs font-bold">3</span>
+                                <span class="font-semibold text-sm text-charcoal">Subak Tegaan</span>
+                            </div>
+                            <div class="bg-white rounded-xl p-3.5 border border-gold/20 flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-terracotta/10 text-terracotta flex items-center justify-center text-xs font-bold">4</span>
+                                <span class="font-semibold text-sm text-charcoal">Subak Klungah</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gold/20 flex items-center gap-2 text-xs text-charcoal/70">
+                        <i class="fa-solid fa-gopuram text-terracotta"></i>
+                        <span>Terhubung dengan tradisi agraris di sekitar <strong>Pura Empelan</strong> & <strong>Pura Tegaan Kangin</strong>.</span>
+                    </div>
+                </div>
+
+                <!-- Kartu 2: Subak Segara -->
+                <div class="bg-cream rounded-2xl p-6 sm:p-8 border border-gold/25 shadow-sm hover:shadow-lg hover:border-gold/60 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-4 mb-5">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 rounded-2xl bg-gold/15 text-gold-dark flex items-center justify-center text-2xl shrink-0 border border-gold/30">
+                                    <i class="fa-solid fa-seedling"></i>
+                                </div>
+                                <div>
+                                    <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-gold-dark mb-0.5">Subak Utama • 2 Gabungan</span>
+                                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Subak Segara</h3>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-gold text-charcoal shadow-sm shrink-0">2 Subak/Tempek</span>
+                        </div>
+                        <p class="text-sm text-charcoal/80 leading-relaxed mb-6">
+                            <strong>Subak Segara</strong> terdiri dari gabungan 2 subak/tempek yang menjaga kelestarian irigasi, kesuburan lahan pertanian, serta harmoni spiritual antara krama petani dan lingkungan.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="bg-white rounded-xl p-3.5 border border-gold/20 flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-gold/15 text-gold-dark flex items-center justify-center text-xs font-bold">1</span>
+                                <span class="font-semibold text-sm text-charcoal">Subak Segara</span>
+                            </div>
+                            <div class="bg-white rounded-xl p-3.5 border border-gold/20 flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-gold/15 text-gold-dark flex items-center justify-center text-xs font-bold">2</span>
+                                <span class="font-semibold text-sm text-charcoal">Subak Lang Tambih</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gold/20 flex items-center gap-2 text-xs text-charcoal/70">
+                        <i class="fa-solid fa-droplet text-gold-dark"></i>
+                        <span>Bersinergi dalam upacara <strong>Mapag Toya</strong> serta pemeliharaan saluran air wewidangan.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. BAGIAN INFO & BERITA DESA ADAT -->
+    <section id="berita" class="py-16 lg:py-20 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-terracotta block mb-1.5">Warta Desa Adat</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Berita & Informasi Terkini</h2>
+                </div>
+                
+                <!-- Filter Kategori -->
+                <div class="flex flex-wrap gap-2" id="categoryFilters">
+                    <button data-category="Semua" class="filter-btn active px-4 py-2 rounded-full text-sm font-semibold bg-terracotta text-white shadow-sm transition-all">Semua</button>
+                    <button data-category="Pengumuman" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-charcoal hover:bg-terracotta/10 border border-gold/25 transition-all">Pengumuman</button>
+                    <button data-category="Budaya" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-charcoal hover:bg-terracotta/10 border border-gold/25 transition-all">Budaya</button>
+                    <button data-category="Infrastruktur" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-charcoal hover:bg-terracotta/10 border border-gold/25 transition-all">Infrastruktur</button>
+                    <button data-category="Sosial" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-charcoal hover:bg-terracotta/10 border border-gold/25 transition-all">Sosial</button>
+                </div>
+            </div>
+
+            <!-- Info hasil pencarian (jika ada) -->
+            <div id="searchStatus" class="hidden mb-6 flex items-center justify-between bg-gold/10 border border-gold/30 px-4 py-3 rounded-xl text-sm text-charcoal">
+                <span>Menampilkan hasil pencarian untuk: <strong id="searchQueryText" class="text-terracotta"></strong></span>
+                <button onclick="resetSearch()" class="text-xs font-semibold text-terracotta hover:underline">Hapus Pencarian</button>
+            </div>
+
+            <!-- Grid Kartu Berita -->
+            <div id="newsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Diisi secara dinamis oleh JavaScript -->
+            </div>
+
+            <!-- State Kosong -->
+            <div id="emptyNewsState" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-gold/40">
+                <i class="fa-regular fa-newspaper text-4xl text-gold mb-3"></i>
+                <h3 class="font-serif text-xl font-bold text-charcoal mb-1">Berita tidak ditemukan</h3>
+                <p class="text-sm text-charcoal/70 mb-4">Tidak ada informasi yang cocok dengan kata kunci atau kategori yang dipilih.</p>
+                <button onclick="resetSearch()" class="px-5 py-2.5 rounded-xl bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-dark transition-colors">
+                    Tampilkan Semua Berita
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. BAGIAN KEGIATAN ADAT (Galeri & Daftar Terbaru/Mendatang) -->
+    <section id="kegiatan" class="py-16 lg:py-20 bg-charcoal text-cream relative overflow-hidden">
+        <!-- Aksen Dekoratif -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-terracotta/15 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-gold/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-light block mb-1.5">Dokumentasi & Agenda</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-3">Kegiatan Adat & Gotong Royong</h2>
+                <p class="text-cream/75 text-sm sm:text-base">Rangkaian kegiatan <em class="text-gold-light font-serif">Ngayah</em>, Piodalan, dan Sangkep Banjar yang mempererat tali persaudaraan antar krama.</p>
+            </div>
+
+            <div id="kegiatanGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- 6. BAGIAN JADWAL ADAT & KALENDER UPACARA -->
+    <section id="jadwal" class="py-16 lg:py-20 bg-cream-dark/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-terracotta block mb-1.5">Kalender Bali & Agenda</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Jadwal Adat & Upacara</h2>
+                </div>
+                <div class="flex items-center gap-2 text-xs sm:text-sm bg-white px-4 py-2 rounded-xl border border-gold/30 shadow-sm text-charcoal">
+                    <i class="fa-solid fa-om text-terracotta"></i>
+                    <span>Sasih <strong id="sasih"></strong> • Tahun Saka <strong id="tahunSaka"></strong></span>
+                </div>
+            </div>
+
+            <!-- Filter Tabel Jadwal -->
+            <div class="flex flex-wrap gap-2 mb-6" id="scheduleFilters">
+                <button data-type="Semua" class="sched-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-charcoal text-gold-light transition-all">Semua Agenda</button>
+                <button data-type="Upacara" class="sched-btn px-4 py-1.5 rounded-lg text-xs font-medium bg-white text-charcoal hover:bg-charcoal/10 border border-gold/25 transition-all">Upacara / Piodalan</button>
+                <button data-type="Ngayah" class="sched-btn px-4 py-1.5 rounded-lg text-xs font-medium bg-white text-charcoal hover:bg-charcoal/10 border border-gold/25 transition-all">Ngayah</button>
+                <button data-type="Paruman" class="sched-btn px-4 py-1.5 rounded-lg text-xs font-medium bg-white text-charcoal hover:bg-charcoal/10 border border-gold/25 transition-all">Paruman / Rapat</button>
+            </div>
+
+            <!-- Tabel Responsif -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gold/20 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-charcoal text-gold-light text-xs uppercase tracking-wider">
+                                <th class="py-4 px-5 font-semibold">Nama Upacara / Kegiatan</th>
+                                <th class="py-4 px-5 font-semibold">Tanggal Masehi & Bali</th>
+                                <th class="py-4 px-5 font-semibold">Waktu</th>
+                                <th class="py-4 px-5 font-semibold">Tempat / Lokasi</th>
+                                <th class="py-4 px-5 font-semibold">Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scheduleTableBody" class="divide-y divide-cream-dark text-sm text-charcoal">
+                            <!-- Diisi secara dinamis oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6B. BAGIAN LAPORAN KEUANGAN DESA (Transparansi Dana Desa Adat) -->
+    <section id="keuangan" class="py-16 lg:py-20 bg-white border-t border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-terracotta block mb-1.5">Transparansi & Akuntabilitas</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Laporan Keuangan Desa</h2>
+                    <p class="text-sm text-charcoal/75 mt-2 max-w-2xl">
+                        Ringkasan terbuka pengelolaan kas Desa Adat Tojan dari sumber BKK Provinsi Bali, punia krama, serta realisasi kegiatan Parahyangan, Pawongan, Palemahan, dan Operasional.
+                    </p>
+                </div>
+                <!-- Tombol Cetak / Unduh Ringkasan -->
+                <div class="flex flex-wrap items-center gap-3 print:hidden">
+                    <button onclick="downloadFinanceCSV()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cream hover:bg-gold/20 border border-gold/40 text-charcoal text-xs sm:text-sm font-semibold transition-all shadow-sm">
+                        <i class="fa-solid fa-file-csv text-terracotta"></i>
+                        Unduh CSV
+                    </button>
+                    <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-charcoal hover:bg-terracotta text-gold-light hover:text-white text-xs sm:text-sm font-semibold transition-all shadow-sm">
+                        <i class="fa-solid fa-print"></i>
+                        Cetak Ringkasan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kartu Ringkasan Keuangan Interaktif -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <div class="bg-cream rounded-2xl p-6 border border-emerald-200/80 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Total Pemasukan</span>
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+                        </div>
+                    </div>
+                    <div id="finTotalIncome" class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Rp 0</div>
+                    <p class="text-xs text-charcoal/65 mt-1.5" id="finIncomeCount">Dari 0 transaksi pemasukan</p>
+                </div>
+
+                <div class="bg-cream rounded-2xl p-6 border border-terracotta/25 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Total Pengeluaran</span>
+                        <div class="w-10 h-10 rounded-xl bg-terracotta/10 text-terracotta flex items-center justify-center">
+                            <i class="fa-solid fa-arrow-trend-down"></i>
+                        </div>
+                    </div>
+                    <div id="finTotalExpense" class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Rp 0</div>
+                    <p class="text-xs text-charcoal/65 mt-1.5" id="finExpenseCount">Dari 0 transaksi pengeluaran</p>
+                </div>
+
+                <div class="bg-charcoal text-cream rounded-2xl p-6 border border-gold/40 shadow-lg">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-light">Sisa Saldo Kas Desa</span>
+                        <div class="w-10 h-10 rounded-xl bg-gold/20 text-gold-light flex items-center justify-center">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+                    </div>
+                    <div id="finBalance" class="font-serif text-2xl sm:text-3xl font-bold text-white">Rp 0</div>
+                    <p class="text-xs text-cream/70 mt-1.5" id="finPeriodLabel">Akumulasi kas sesuai filter aktif</p>
+                </div>
+            </div>
+
+            <!-- Visualisasi Realisasi Anggaran per Bidang -->
+            <div class="bg-cream/60 rounded-2xl p-6 sm:p-8 border border-gold/25 mb-10">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-charcoal">Realisasi Pengeluaran per Bidang</h3>
+                        <p class="text-xs text-charcoal/70 mt-0.5">Proporsi penggunaan dana berdasarkan konsep Tri Hita Karana & operasional desa.</p>
+                    </div>
+                    <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white border border-gold/30 text-charcoal self-start sm:self-auto">
+                        4 Bidang Utama
+                    </span>
+                </div>
+                <div id="finBreakdownBars" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Diisi secara dinamis oleh JavaScript -->
+                </div>
+            </div>
+
+            <!-- Filter Periode & Jenis Transaksi -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5 print:hidden">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-charcoal/70 mr-1">Periode:</span>
+                    <select id="finPeriodFilter" class="px-4 py-2 rounded-xl bg-cream border border-gold/30 text-sm font-medium text-charcoal focus:outline-none focus:border-terracotta">
+                        <option value="Semua">Semua Periode</option>
+                        </select>
+                </div>
+                <div class="flex flex-wrap gap-2" id="finTypeFilters">
+                    <button data-fin-type="Semua" class="fin-type-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-terracotta text-white shadow-sm transition-all">Semua</button>
+                    <button data-fin-type="Pemasukan" class="fin-type-btn px-4 py-1.5 rounded-lg text-xs font-medium bg-cream text-charcoal hover:bg-emerald-50 border border-gold/25 transition-all">Pemasukan</button>
+                    <button data-fin-type="Pengeluaran" class="fin-type-btn px-4 py-1.5 rounded-lg text-xs font-medium bg-cream text-charcoal hover:bg-terracotta/10 border border-gold/25 transition-all">Pengeluaran</button>
+                </div>
+            </div>
+
+            <!-- Tabel Rincian Transaksi Keuangan -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gold/20 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-charcoal text-gold-light text-xs uppercase tracking-wider">
+                                <th class="py-4 px-5 font-semibold">Tanggal</th>
+                                <th class="py-4 px-5 font-semibold">Uraian Transaksi</th>
+                                <th class="py-4 px-5 font-semibold">Bidang</th>
+                                <th class="py-4 px-5 font-semibold">Jenis</th>
+                                <th class="py-4 px-5 font-semibold text-right">Nominal (Rp)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="finTableBody" class="divide-y divide-cream-dark text-sm text-charcoal">
+                            <!-- Diisi secara dinamis oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer id="kontak" class="bg-charcoal text-cream pt-16 pb-8 border-t-4 border-terracotta">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <!-- Kolom 1: Identitas -->
+                <div class="lg:col-span-1">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-terracotta to-gold flex items-center justify-center text-charcoal font-bold shadow">
+                            <i class="fa-solid fa-om text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-lg font-bold text-gold-light">Desa Adat Tojan</h3>
+                            <p class="text-[11px] uppercase tracking-wider text-cream/60">Kabupaten Gianyar, Bali</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-cream/70 leading-relaxed mb-5">
+                        Wadah informasi resmi untuk melestarikan adat, tradisi, budaya, serta mempererat kebersamaan Krama Desa Adat Tojan.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-terracotta flex items-center justify-center transition-colors" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f text-sm"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-terracotta flex items-center justify-center transition-colors" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-terracotta flex items-center justify-center transition-colors" aria-label="YouTube">
+                            <i class="fa-brands fa-youtube text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom 2: Alamat & Kontak -->
+                <div>
+                    <h4 class="font-serif text-base font-bold text-gold-light mb-4">Kantor & Kontak Prajuru</h4>
+                    <ul class="space-y-3 text-sm text-cream/75">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-gold mt-1"></i>
+                            <span id="alamat"></span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-gold"></i>
+                            <span id="telepon"></span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-regular fa-envelope text-gold"></i>
+                            <span id="email"></span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Jam Layanan -->
+                <div>
+                    <h4 class="font-serif text-base font-bold text-gold-light mb-4">Jam Layanan Administrasi</h4>
+                    <ul class="space-y-2.5 text-sm text-cream/75">
+                        <li class="flex justify-between border-b border-white/5 pb-2">
+                            <span>Senin - Kamis</span>
+                            <span class="text-white font-medium">08.00 - 15.00 WITA</span>
+                        </li>
+                        <li class="flex justify-between border-b border-white/5 pb-2">
+                            <span>Jumat</span>
+                            <span class="text-white font-medium">08.00 - 12.00 WITA</span>
+                        </li>
+                        <li class="flex justify-between pt-1">
+                            <span>Sabtu, Minggu & Hari Raya</span>
+                            <span class="text-gold-light font-medium">Tutup / Siaga</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 4: Tautan Cepat -->
+                <div>
+                    <h4 class="font-serif text-base font-bold text-gold-light mb-4">Tautan Cepat</h4>
+                    <ul class="space-y-2.5 text-sm text-cream/75">
+                        <li><a href="#beranda" class="hover:text-gold-light transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[10px] text-terracotta"></i> Beranda Utama</a></li>
+                        <li><a href="#banjar" class="hover:text-gold-light transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[10px] text-terracotta"></i> 4 Banjar Adat</a></li>
+                        <li><a href="#pura" class="hover:text-gold-light transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[10px] text-terracotta"></i> Pura & Parahyangan</a></li>
+                        <li><a href="#subak" class="hover:text-gold-light transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[10px] text-terracotta"></i> Subak & Palemahan</a></li>
+                        <li><a href="#berita" class="hover:text-gold-light transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[10px] text-terracotta"></i> Warta & Pengumuman</a></li>
+                        <li><a href="#kegiatan" class="hover:text-gold-light transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[10px] text-terracotta"></i> Galeri Kegiatan Adat</a></li>
+                        <li><a href="#jadwal" class="hover:text-gold-light transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[10px] text-terracotta"></i> Kalender Upacara</a></li>
+                        <li><a href="#keuangan" class="hover:text-gold-light transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[10px] text-terracotta"></i> Laporan Keuangan Desa</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/55">
+                <p>&copy; 2026 Portal Berita Desa Adat Tojan. Seluruh hak cipta dilindungi.</p>
+                <button type="button" onclick="bukaAdmin()" class="underline hover:text-gold-light">Login admin</button>
+                <p>Dibuat dengan semangat <span class="text-gold-light">Tri Hita Karana</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL POPUP UNTUK BACA ARTIKEL LENGKAP -->
+    <div id="articleModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/80 backdrop-blur-sm p-4 sm:p-6">
+        <div class="modal-animate bg-white w-full max-w-3xl max-h-[90vh] rounded-2xl shadow-2xl overflow-hidden flex flex-col border border-gold/30">
+            <!-- Header Modal -->
+            <div class="relative h-56 sm:h-72 shrink-0 bg-charcoal">
+                <img id="modalImage" src="" alt="Gambar Artikel" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/30 to-transparent"></div>
+                <button 
+                    onclick="closeArticleModal()" 
+                    class="absolute top-4 right-4 w-10 h-10 rounded-full bg-charcoal/70 hover:bg-terracotta text-white flex items-center justify-center transition-colors border border-white/20"
+                    aria-label="Tutup Modal"
+                >
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <div class="absolute bottom-4 left-6 right-6">
+                    <span id="modalCategory" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-terracotta text-white mb-2"></span>
+                    <h3 id="modalTitle" class="font-serif text-xl sm:text-2xl lg:text-3xl font-bold text-white leading-snug"></h3>
+                </div>
+            </div>
+            
+            <!-- Isi Modal (Scrollable) -->
+            <div class="p-6 sm:p-8 overflow-y-auto flex-1 bg-cream/30">
+                <div class="flex flex-wrap items-center gap-4 text-xs text-charcoal/70 pb-4 mb-5 border-b border-gold/20">
+                    <span class="flex items-center gap-1.5"><i class="fa-regular fa-calendar text-terracotta"></i> <span id="modalDate"></span></span>
+                    <span class="flex items-center gap-1.5"><i class="fa-regular fa-user text-terracotta"></i> <span id="modalAuthor"></span></span>
+                </div>
+                <div id="modalContent" class="prose prose-sm sm:prose max-w-none text-charcoal/90 leading-relaxed space-y-4">
+                    <!-- Konten penuh -->
+                </div>
+            </div>
+
+            <!-- Footer Modal -->
+            <div class="px-6 py-4 bg-cream border-t border-gold/20 flex items-center justify-between shrink-0">
+                <span class="text-xs text-charcoal/60">Portal Berita Desa Adat Tojan</span>
+                <button onclick="closeArticleModal()" class="px-5 py-2 rounded-xl bg-charcoal hover:bg-terracotta text-white text-sm font-semibold transition-colors">
+                    Tutup Artikel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // GANTI dengan URL Web App Apps Script Anda (berakhiran /exec)
+        const API_URL = "https://script.google.com/macros/s/AKfycbxgGesfoa7-iHhur8RZ1f7FXrdHzCR1gNlqp5xKkhMKfJ5CV_KrQlNSFVeTXwvLPqXA/exec";
+        let DB = null;
+        let puraData = [], articlesData = [], scheduleData = [], financeData = [];
+
+        // State Filter
+        let currentCategory = "Semua";
+        let currentSearch = "";
+        let currentPuraFilter = "Semua";
+        let currentFinPeriod = "Semua";
+        let currentFinType = "Semua";
+
+        const BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+        const HARI = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+        const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+        const aman = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, esc(v)]));
+        function tgl(s, hari) {
+            const [y, m, d] = String(s).split("-").map(Number);
+            if (!d) return s;
+            return (hari ? HARI[new Date(y, m - 1, d).getDay()] + ", " : "") + d + " " + BULAN[m - 1] + " " + y;
+        }
+        const triwulan = s => "Triwulan " + ["I","II","III","IV"][Math.floor((Number(s.slice(5, 7)) - 1) / 3)] + " " + s.slice(0, 4);
+
+        function muatData(db) {
+            DB = db;
+            const baru = (a, b) => b.tanggal.localeCompare(a.tanggal);
+            puraData = db.Pura.map(p => aman({ name: p.nama, group: p.kelompok, desc: p.deskripsi, icon: p.ikon || "fa-gopuram" }));
+            articlesData = [...db.Berita].sort(baru).map(b => ({ id: b.id, title: b.judul, category: b.kategori, date: tgl(b.tanggal), author: b.penulis, image: b.gambar, excerpt: b.ringkasan, content: b.isi }));
+            scheduleData = [...db.Jadwal].sort((a, b) => a.tanggal.localeCompare(b.tanggal)).map(s => aman({ name: s.nama, type: s.jenis, dateMasehi: tgl(s.tanggal, true), dateBali: s.tanggalBali, time: s.waktu, location: s.lokasi, note: s.keterangan }));
+            financeData = [...db.Keuangan].sort(baru).map(f => ({ date: esc(tgl(f.tanggal)), period: esc(triwulan(f.tanggal)), description: f.uraian, category: f.bidang, type: f.jenis, amount: Number(f.nominal) || 0 }));
+
+            const p = db.Pengaturan;
+            ["heroJudul","heroTeks","heroTanggal","heroLokasi","profilJudul","profilTeks","sasih","tahunSaka","alamat","telepon","email"].forEach(k => document.getElementById(k).textContent = p[k] || "");
+            document.getElementById("heroGambar").src = p.heroGambar || "";
+            const utama = articlesData[0];
+            const tombol = document.getElementById("heroBtn");
+            tombol.hidden = !utama;
+            tombol.onclick = () => openArticleModal(utama.id);
+
+            const jml = g => puraData.filter(x => x.group === g).length;
+            document.getElementById("jmlDiemong").textContent = jml("Diemong Krama Desa Adat");
+            document.getElementById("jmlLain").textContent = jml("Pura Lain / Wewidangan");
+            document.querySelector('[data-pura-filter="Semua"]').textContent = "Semua (" + puraData.length + ")";
+
+            const sel = document.getElementById("finPeriodFilter");
+            const periode = [...new Set(financeData.map(f => f.period))];
+            sel.innerHTML = '<option value="Semua">Semua Periode</option>' + periode.map(x => '<option>' + x + '</option>').join("");
+            if (!periode.includes(currentFinPeriod)) currentFinPeriod = "Semua";
+            sel.value = currentFinPeriod;
+
+            renderKegiatan(); renderPura(); renderNews(); renderSchedule(); renderFinance();
+        }
+
+        function renderKegiatan() {
+            const warna = { "Akan Datang": "bg-gold text-charcoal", "Berlangsung": "bg-terracotta text-white", "Selesai": "bg-emerald-700 text-white" };
+            document.getElementById("kegiatanGrid").innerHTML = DB.Kegiatan.map(aman).map(k => `
+                <div class="bg-charcoal-light rounded-2xl overflow-hidden border border-white/10 flex flex-col">
+                    <div class="relative h-52">
+                        <img src="${k.gambar}" alt="${k.judul}" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold ${warna[k.status] || warna["Akan Datang"]}">${k.status}</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-serif text-xl font-bold text-white mb-2">${k.judul}</h3>
+                        <p class="text-cream/70 text-sm mb-4 flex-1">${k.deskripsi}</p>
+                        <p class="text-xs text-cream/80 pt-4 border-t border-white/10"><i class="fa-regular fa-calendar text-gold-light w-5"></i>${k.waktu}</p>
+                        <p class="text-xs text-cream/80 mt-2"><i class="fa-solid fa-location-dot text-gold-light w-5"></i>${k.lokasi}</p>
+                    </div>
+                </div>`).join("");
+        }
+
+        // Format Rupiah
+        function formatRupiah(num) {
+            return "Rp " + num.toLocaleString("id-ID");
+        }
+
+        // Render Bagian Laporan Keuangan Desa
+        function renderFinance() {
+            const periodFiltered = financeData.filter(f => currentFinPeriod === "Semua" || f.period === currentFinPeriod);
+            const tableFiltered = periodFiltered.filter(f => currentFinType === "Semua" || f.type === currentFinType);
+
+            const incomes = periodFiltered.filter(f => f.type === "Pemasukan");
+            const expenses = periodFiltered.filter(f => f.type === "Pengeluaran");
+
+            const totalIncome = incomes.reduce((sum, item) => sum + item.amount, 0);
+            const totalExpense = expenses.reduce((sum, item) => sum + item.amount, 0);
+            const balance = totalIncome - totalExpense;
+
+            document.getElementById("finTotalIncome").textContent = formatRupiah(totalIncome);
+            document.getElementById("finIncomeCount").textContent = `Dari ${incomes.length} transaksi pemasukan`;
+            document.getElementById("finTotalExpense").textContent = formatRupiah(totalExpense);
+            document.getElementById("finExpenseCount").textContent = `Dari ${expenses.length} transaksi pengeluaran`;
+            document.getElementById("finBalance").textContent = formatRupiah(balance);
+            document.getElementById("finPeriodLabel").textContent = currentFinPeriod === "Semua" ? "Akumulasi semua periode (2026)" : `Periode: ${currentFinPeriod}`;
+
+            // Render Bar Realisasi Anggaran per Bidang (khusus pengeluaran)
+            const categories = [
+                { key: "Parahyangan", color: "bg-terracotta", desc: "Upacara, Acis & Pura" },
+                { key: "Pawongan", color: "bg-gold", desc: "Seni, Budaya & Yowana" },
+                { key: "Palemahan", color: "bg-emerald-600", desc: "Subak & Lingkungan" },
+                { key: "Operasional", color: "bg-charcoal", desc: "Prajuru & Administrasi" }
+            ];
+
+            const breakdownEl = document.getElementById("finBreakdownBars");
+            breakdownEl.innerHTML = categories.map(cat => {
+                const catTotal = expenses.filter(e => e.category === cat.key).reduce((s, i) => s + i.amount, 0);
+                const pct = totalExpense > 0 ? Math.round((catTotal / totalExpense) * 100) : 0;
+                return `
+                    <div class="bg-white rounded-xl p-4 border border-gold/20 shadow-sm">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <div>
+                                <span class="font-bold text-sm text-charcoal">${cat.key}</span>
+                                <span class="block text-[11px] text-charcoal/60">${cat.desc}</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="font-bold text-sm text-charcoal block">${formatRupiah(catTotal)}</span>
+                                <span class="text-xs font-semibold text-terracotta">${pct}%</span>
+                            </div>
+                        </div>
+                        <div class="w-full h-2.5 bg-cream-dark rounded-full overflow-hidden">
+                            <div class="${cat.color} h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            // Render Tabel Transaksi
+            const tbody = document.getElementById("finTableBody");
+            if (tableFiltered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-charcoal/60 text-sm">Tidak ada transaksi untuk filter yang dipilih.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = tableFiltered.map(x => ({ ...aman(x), amount: x.amount })).map(item => {
+                const isIncome = item.type === "Pemasukan";
+                const badgeClass = isIncome ? "bg-emerald-100 text-emerald-800" : "bg-terracotta/15 text-terracotta";
+                const amountClass = isIncome ? "text-emerald-700" : "text-terracotta";
+                const sign = isIncome ? "+" : "-";
+
+                return `
+                    <tr class="hover:bg-cream/60 transition-colors">
+                        <td class="py-4 px-5 whitespace-nowrap">
+                            <div class="font-medium text-charcoal">${item.date}</div>
+                            <div class="text-[11px] text-charcoal/60">${item.period}</div>
+                        </td>
+                        <td class="py-4 px-5 font-medium text-charcoal max-w-md">${item.description}</td>
+                        <td class="py-4 px-5">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cream-dark text-charcoal">${item.category}</span>
+                        </td>
+                        <td class="py-4 px-5">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase ${badgeClass}">${item.type}</span>
+                        </td>
+                        <td class="py-4 px-5 text-right whitespace-nowrap font-bold ${amountClass}">
+                            ${sign} ${formatRupiah(item.amount)}
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        // Unduh CSV Ringkasan Keuangan
+        function downloadFinanceCSV() {
+            const rows = financeData.filter(f => (currentFinPeriod === "Semua" || f.period === currentFinPeriod) && (currentFinType === "Semua" || f.type === currentFinType));
+            const header = ["Tanggal", "Periode", "Uraian Transaksi", "Bidang", "Jenis", "Nominal (Rp)"];
+            const csvLines = [
+                header.join(","),
+                ...rows.map(r => [`"${r.date}"`, `"${r.period}"`, `"${r.description.replace(/"/g, '""')}"`, `"${r.category}"`, `"${r.type}"`, r.amount].join(","))
+            ];
+            const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `laporan-keuangan-desa-adat-tojan.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function renderPura() {
+            const container = document.getElementById("puraGrid");
+            const groups = [
+                { key: "Diemong Krama Desa Adat", title: "Pura yang Diemong Krama Desa Adat", subtitle: "Menjadi tanggung jawab bersama seluruh krama desa adat.", badgeClass: "bg-terracotta text-white", iconWrap: "bg-terracotta/10 text-terracotta border-terracotta/20" },
+                { key: "Pura Lain / Wewidangan", title: "Pura Lain / Wewidangan", subtitle: "Pura penunjang dan subak di wewidangan desa.", badgeClass: "bg-gold text-charcoal", iconWrap: "bg-gold/15 text-gold-dark border-gold/30" }
+            ];
+
+            const visibleGroups = groups.filter(g => currentPuraFilter === "Semua" || currentPuraFilter === g.key);
+
+            container.innerHTML = visibleGroups.map(group => {
+                const items = puraData.filter(p => p.group === group.key);
+                return `
+                    <div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 pb-3 border-b border-gold/25">
+                            <div>
+                                <h3 class="font-serif text-xl sm:text-2xl font-bold text-charcoal">${group.title}</h3>
+                                <p class="text-xs sm:text-sm text-charcoal/70 mt-0.5">${group.subtitle}</p>
+                            </div>
+                            <span class="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-bold ${group.badgeClass} shadow-sm">${items.length} Pura</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                            ${items.map(pura => `
+                                <div class="bg-white rounded-2xl p-5 border border-gold/20 shadow-sm hover:shadow-md hover:border-terracotta/40 transition-all flex items-start gap-4">
+                                    <div class="w-12 h-12 shrink-0 rounded-xl border flex items-center justify-center text-lg ${group.iconWrap}">
+                                        <i class="fa-solid ${pura.icon}"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-serif text-lg font-bold text-charcoal leading-snug mb-1">${pura.name}</h4>
+                                        <p class="text-xs text-charcoal/75 leading-relaxed">${pura.desc}</p>
+                                    </div>
+                                </div>
+                            `).join("")}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // Render Berita
+        function renderNews() {
+            const grid = document.getElementById("newsGrid");
+            const emptyState = document.getElementById("emptyNewsState");
+            const searchStatus = document.getElementById("searchStatus");
+            const searchQueryText = document.getElementById("searchQueryText");
+
+            const filtered = articlesData.filter(article => {
+                const matchCat = currentCategory === "Semua" || article.category === currentCategory;
+                const matchSearch = article.title.toLowerCase().includes(currentSearch.toLowerCase()) || 
+                                    article.excerpt.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                                    article.category.toLowerCase().includes(currentSearch.toLowerCase());
+                return matchCat && matchSearch;
+            });
+
+            if (currentSearch.trim() !== "") {
+                searchStatus.classList.remove("hidden");
+                searchQueryText.textContent = currentSearch;
+            } else {
+                searchStatus.classList.add("hidden");
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+            grid.innerHTML = filtered.map(aman).map(item => `
+                <article class="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl border border-gold/15 transition-all flex flex-col">
+                    <div class="relative h-52 overflow-hidden bg-charcoal">
+                        <img 
+                            src="${item.image}" 
+                            alt="${item.title}"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-terracotta text-white shadow">
+                            ${item.category}
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center gap-2 text-xs text-charcoal/60 mb-2.5">
+                            <i class="fa-regular fa-calendar text-gold-dark"></i>
+                            <span>${item.date}</span>
+                        </div>
+                        <h3 class="font-serif text-lg sm:text-xl font-bold text-charcoal group-hover:text-terracotta transition-colors mb-2.5 line-clamp-2">
+                            ${item.title}
+                        </h3>
+                        <p class="text-sm text-charcoal/75 line-clamp-3 mb-5 flex-1">
+                            ${item.excerpt}
+                        </p>
+                        <button 
+                            onclick="openArticleModal('${item.id}')"
+                            class="inline-flex items-center gap-2 text-sm font-semibold text-terracotta hover:text-terracotta-dark group/btn"
+                        >
+                            Baca Selengkapnya
+                            <i class="fa-solid fa-arrow-right text-xs group-hover/btn:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        // Render Tabel Jadwal Adat
+        function renderSchedule(filterType = "Semua") {
+            const tbody = document.getElementById("scheduleTableBody");
+            const filtered = scheduleData.filter(s => filterType === "Semua" || s.type === filterType);
+
+            tbody.innerHTML = filtered.map(row => {
+                let badgeClass = "bg-terracotta/15 text-terracotta";
+                if (row.type === "Ngayah") badgeClass = "bg-gold/20 text-gold-dark";
+                if (row.type === "Paruman") badgeClass = "bg-charcoal/10 text-charcoal";
+
+                return `
+                    <tr class="hover:bg-cream/70 transition-colors">
+                        <td class="py-4 px-5">
+                            <div class="font-semibold text-charcoal">${row.name}</div>
+                            <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${badgeClass}">${row.type}</span>
+                        </td>
+                        <td class="py-4 px-5">
+                            <div class="font-medium text-charcoal">${row.dateMasehi}</div>
+                            <div class="text-xs text-terracotta font-serif italic">${row.dateBali}</div>
+                        </td>
+                        <td class="py-4 px-5 whitespace-nowrap text-charcoal/85">
+                            <i class="fa-regular fa-clock text-gold-dark mr-1.5"></i>${row.time}
+                        </td>
+                        <td class="py-4 px-5 text-charcoal/85">
+                            <i class="fa-solid fa-location-dot text-terracotta mr-1.5"></i>${row.location}
+                        </td>
+                        <td class="py-4 px-5 text-xs text-charcoal/75 max-w-xs">${row.note}</td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        // Modal Functions
+        function openArticleModal(id) {
+            const article = articlesData.find(a => a.id === id);
+            if (!article) return;
+
+            document.getElementById("modalImage").src = article.image;
+            document.getElementById("modalCategory").textContent = article.category;
+            document.getElementById("modalTitle").textContent = article.title;
+            document.getElementById("modalDate").textContent = article.date;
+            document.getElementById("modalAuthor").textContent = article.author;
+            document.getElementById("modalContent").innerHTML = String(article.content).split(/\n+/).map(t => "<p>" + esc(t) + "</p>").join("");
+
+            const modal = document.getElementById("articleModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeArticleModal() {
+            const modal = document.getElementById("articleModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.style.overflow = "";
+        }
+
+        // Tutup modal saat klik area luar atau tekan ESC
+        document.getElementById("articleModal").addEventListener("click", (e) => {
+            if (e.target === e.currentTarget) closeArticleModal();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") closeArticleModal();
+        });
+
+        // Reset Pencarian
+        function resetSearch() {
+            currentSearch = "";
+            currentCategory = "Semua";
+            document.getElementById("searchInput").value = "";
+            document.getElementById("searchInputMobile").value = "";
+            updateCategoryButtons("Semua");
+            renderNews();
+        }
+
+        function updateCategoryButtons(activeCat) {
+            document.querySelectorAll(".filter-btn").forEach(btn => {
+                if (btn.dataset.category === activeCat) {
+                    btn.className = "filter-btn active px-4 py-2 rounded-full text-sm font-semibold bg-terracotta text-white shadow-sm transition-all";
+                } else {
+                    btn.className = "filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-charcoal hover:bg-terracotta/10 border border-gold/25 transition-all";
+                }
+            });
+        }
+
+        // Event Listeners Filter Kategori Berita
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                currentCategory = btn.dataset.category;
+                updateCategoryButtons(currentCategory);
+                renderNews();
+            });
+        });
+        // Event Listeners Filter Pura
+        document.querySelectorAll(".pura-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                currentPuraFilter = btn.dataset.puraFilter;
+                document.querySelectorAll(".pura-btn").forEach(b => {
+                    b.className = "pura-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-charcoal hover:bg-terracotta/10 border border-gold/25 transition-all";
+                });
+                btn.className = "pura-btn px-4 py-2 rounded-full text-sm font-semibold bg-terracotta text-white shadow-sm transition-all";
+                renderPura();
+            });
+        });
+
+        // Event Listeners Filter Jadwal Adat
+        document.querySelectorAll(".sched-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".sched-btn").forEach(b => {
+                    b.className = "sched-btn px-4 py-1.5 rounded-lg text-xs font-medium bg-white text-charcoal hover:bg-charcoal/10 border border-gold/25 transition-all";
+                });
+                btn.className = "sched-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-charcoal text-gold-light transition-all";
+                renderSchedule(btn.dataset.type);
+            });
+        });
+
+        // Event Listeners Filter Laporan Keuangan
+        document.getElementById("finPeriodFilter").addEventListener("change", (e) => {
+            currentFinPeriod = e.target.value;
+            renderFinance();
+        });
+        document.querySelectorAll(".fin-type-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                currentFinType = btn.dataset.finType;
+                document.querySelectorAll(".fin-type-btn").forEach(b => {
+                    b.className = "fin-type-btn px-4 py-1.5 rounded-lg text-xs font-medium bg-cream text-charcoal hover:bg-terracotta/10 border border-gold/25 transition-all";
+                });
+                btn.className = "fin-type-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-terracotta text-white shadow-sm transition-all";
+                renderFinance();
+            });
+        });
+
+        // Event Listeners Pencarian (Desktop & Mobile)
+        const handleSearch = (e) => {
+            currentSearch = e.target.value;
+            renderNews();
+            if (currentSearch.trim().length > 0) {
+                tampil("berita");
+            }
+        };
+        document.getElementById("searchInput").addEventListener("input", handleSearch);
+        document.getElementById("searchInputMobile").addEventListener("input", handleSearch);
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+        mobileMenuBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+        });
+        document.querySelectorAll(".mobile-link").forEach(link => {
+            link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+        });
+
+        // Inisialisasi saat halaman dimuat
+        async function api(badan) {
+            if (!API_URL.startsWith("https://")) throw new Error("API_URL di index.html belum diisi.");
+            // Tanpa header khusus agar tidak diblokir CORS
+            const r = await fetch(API_URL, badan ? { method: "POST", body: JSON.stringify(badan) } : undefined);
+            const j = await r.json().catch(() => { throw new Error("Server tidak membalas dengan benar. Periksa URL dan akses deployment."); });
+            if (!j.ok) throw new Error(j.pesan);
+            return j.hasil;
+        }
+        const statusMuat = document.getElementById("statusMuat");
+        api().then(db => { muatData(db); statusMuat.hidden = true; })
+             .catch(e => statusMuat.textContent = "Data belum bisa dimuat. " + e.message);
+
+        // Setiap menu tampil sebagai halaman sendiri; Beranda hanya sorotan dan profil
+        const HALAMAN = ["banjar","pura","subak","berita","kegiatan","jadwal","keuangan"];
+        function tampil(id) {
+            if (!HALAMAN.includes(id)) id = "beranda";
+            const atur = (el, ya) => document.getElementById(el).style.display = ya ? "" : "none";
+            ["beranda","profil","jarakBeranda"].forEach(x => atur(x, id === "beranda"));
+            HALAMAN.forEach(x => atur(x, x === id));
+            document.querySelectorAll("header nav a, .mobile-link").forEach(a => {
+                const aktif = a.getAttribute("href") === "#" + id;
+                a.classList.toggle("bg-white/10", aktif);
+                a.classList.toggle("!text-gold-light", aktif);
+            });
+            window.scrollTo(0, 0);
+        }
+        document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+            e.preventDefault();
+            const tujuan = a.getAttribute("href").slice(1);
+            if (tujuan === "kontak") document.getElementById("kontak").scrollIntoView({ behavior: "smooth" });
+            else if (tujuan) tampil(tujuan);
+        }));
+        tampil("beranda");
+    </script>
+    <div id="adm" class="fixed inset-0 z-50 hidden bg-charcoal/80 overflow-y-auto p-3 sm:p-6">
+  <div class="bg-white text-charcoal max-w-3xl mx-auto rounded-2xl p-5 sm:p-7">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="font-serif text-2xl font-bold">Kelola Portal</h2>
+      <button type="button" onclick="tutupAdmin()" class="text-sm font-semibold text-terracotta">Tutup</button>
+    </div>
+    <p id="admPesan" role="status" class="text-sm font-semibold text-terracotta mb-3"></p>
+    <div id="admIsi"></div>
+  </div>
+</div>
+<script>
+  const FORM = {
+    Berita: [["judul","Judul"],["kategori","Kategori",["Pengumuman","Budaya","Infrastruktur","Sosial"]],["tanggal","Tanggal","date"],["penulis","Penulis"],["gambar","Foto","gambar"],["ringkasan","Ringkasan","area"],["isi","Isi berita (pisahkan paragraf dengan Enter)","area"]],
+    Kegiatan: [["judul","Judul"],["status","Status",["Akan Datang","Berlangsung","Selesai"]],["deskripsi","Deskripsi","area"],["waktu","Hari, tanggal, jam"],["lokasi","Lokasi"],["gambar","Foto","gambar"]],
+    Jadwal: [["nama","Nama upacara / kegiatan"],["jenis","Jenis",["Upacara","Ngayah","Paruman"]],["tanggal","Tanggal","date"],["tanggalBali","Tanggal Bali"],["waktu","Waktu"],["lokasi","Lokasi"],["keterangan","Keterangan","area"]],
+    Keuangan: [["tanggal","Tanggal","date"],["uraian","Uraian transaksi"],["bidang","Bidang",["Parahyangan","Pawongan","Palemahan","Operasional"]],["jenis","Jenis",["Pemasukan","Pengeluaran"]],["nominal","Nominal (Rp, angka saja)","number"]],
+    Pura: [["nama","Nama pura"],["kelompok","Kelompok",["Diemong Krama Desa Adat","Pura Lain / Wewidangan"]],["deskripsi","Deskripsi","area"],["ikon","Ikon (contoh: fa-gopuram)"]],
+    Pengaturan: [["heroJudul","Judul sorotan utama"],["heroTeks","Teks sorotan","area"],["heroTanggal","Tanggal sorotan"],["heroLokasi","Lokasi sorotan"],["heroGambar","Foto sorotan","gambar"],["profilJudul","Judul profil"],["profilTeks","Teks profil","area"],["sasih","Sasih"],["tahunSaka","Tahun Saka"],["alamat","Alamat"],["telepon","Telepon"],["email","Email"]]
+  };
+  let token = "", tab = "Berita";
+  const $ = id => document.getElementById(id);
+  const pesan = t => $("admPesan").textContent = t || "";
+
+  function panggil(fn, args, sukses, tombol) {
+    if (tombol) tombol.disabled = true;
+    pesan("Memproses...");
+    api({ fn, args })
+      .then(h => { pesan(""); if (tombol) tombol.disabled = false; sukses(h); })
+      .catch(e => { if (tombol) tombol.disabled = false; pesan(e.message); });
+  }
+
+  function bukaAdmin() {
+    $("adm").classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+    pesan("");
+    if (!DB) return pesan("Data belum termuat. Tunggu sebentar atau muat ulang halaman.");
+    token ? daftar() : formLogin();
+  }
+  function tutupAdmin() {
+    $("adm").classList.add("hidden");
+    document.body.style.overflow = "";
+  }
+
+  function formLogin() {
+    $("admIsi").innerHTML = `<form class="space-y-3 max-w-sm">
+      <label class="block text-sm font-medium">Kata sandi admin
+        <input type="password" required class="mt-1 w-full border border-gold/40 rounded-lg p-2.5"></label>
+      <button class="px-5 py-2.5 rounded-lg bg-terracotta text-white font-semibold">Masuk</button></form>`;
+    const f = $("admIsi").querySelector("form");
+    f.onsubmit = e => {
+      e.preventDefault();
+      panggil("login", [f.querySelector("input").value], t => { token = t; daftar(); }, f.querySelector("button"));
+    };
+  }
+
+  function menu() {
+    return `<div class="flex flex-wrap gap-2 mb-5">` + Object.keys(FORM).map(n =>
+      `<button type="button" onclick="tab='${n}';pesan('');daftar()" class="px-3 py-1.5 rounded-lg text-sm font-semibold ${n === tab ? "bg-charcoal text-gold-light" : "bg-cream"}">${n}</button>`).join("") + `</div>`;
+  }
+
+  function daftar() {
+    if (tab === "Pengaturan") return formIsi(DB.Pengaturan);
+    const rows = [...DB[tab]];
+    if (rows[0] && rows[0].tanggal !== undefined) rows.sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+    $("admIsi").innerHTML = menu() +
+      `<button type="button" id="tambah" class="mb-4 px-4 py-2 rounded-lg bg-terracotta text-white text-sm font-semibold">Tambah ${tab}</button>` +
+      (rows.length ? rows.map(r => `<div class="flex items-center justify-between gap-3 py-3 border-b border-gold/20">
+        <div class="text-sm"><b>${esc(r.judul || r.nama || r.uraian)}</b><div class="text-xs opacity-70">${esc(r.tanggal ? tgl(r.tanggal) : r.status || r.kelompok || "")}</div></div>
+        <div class="flex gap-3 shrink-0 text-sm font-semibold">
+          <button type="button" data-ubah="${esc(r.id)}">Ubah</button>
+          <button type="button" data-hapus="${esc(r.id)}" class="text-terracotta">Hapus</button></div></div>`).join("")
+        : `<p class="text-sm">Belum ada data.</p>`);
+    $("tambah").onclick = () => formIsi({});
+    $("admIsi").querySelectorAll("[data-ubah]").forEach(b => b.onclick = () => formIsi(DB[tab].find(r => r.id === b.dataset.ubah)));
+    $("admIsi").querySelectorAll("[data-hapus]").forEach(b => b.onclick = () => {
+      if (confirm("Hapus data ini?")) panggil("hapus", [token, tab, b.dataset.hapus], db => { muatData(db); daftar(); pesan("Data dihapus."); }, b);
+    });
+  }
+
+  function formIsi(o) {
+    const kelas = "mt-1 w-full border border-gold/40 rounded-lg p-2.5 bg-white";
+    $("admIsi").innerHTML = menu() + `<form class="space-y-3">` + FORM[tab].map(([k, label, tipe]) => {
+      const v = esc(o[k]);
+      let input;
+      if (Array.isArray(tipe)) input = `<select name="${k}" class="${kelas}">${tipe.map(x => `<option ${x === o[k] ? "selected" : ""}>${x}</option>`).join("")}</select>`;
+      else if (tipe === "area") input = `<textarea name="${k}" rows="${k === "isi" ? 8 : 3}" class="${kelas}">${v}</textarea>`;
+      else if (tipe === "gambar") input = `<input type="file" accept="image/*" data-untuk="${k}" class="${kelas}"><input name="${k}" value="${v}" placeholder="atau tempel alamat (URL) foto" class="${kelas}">`;
+      else input = `<input name="${k}" type="${tipe || "text"}" value="${v}" ${tipe === "number" ? 'min="0" step="1"' : ""} ${["judul","nama","uraian","tanggal","nominal"].includes(k) ? "required" : ""} class="${kelas}">`;
+      return `<label class="block text-sm font-medium">${label}${input}</label>`;
+    }).join("") + `<div class="flex gap-3 pt-2">
+      <button id="simpan" class="px-5 py-2.5 rounded-lg bg-terracotta text-white font-semibold disabled:opacity-50">Simpan</button>
+      <button type="button" id="batal" class="px-5 py-2.5 rounded-lg bg-cream font-semibold">Batal</button></div></form>`;
+
+    const f = $("admIsi").querySelector("form");
+    $("batal").onclick = () => { if (tab === "Pengaturan") tutupAdmin(); else daftar(); };
+    f.querySelectorAll("[data-untuk]").forEach(inp => inp.onchange = () => {
+      const file = inp.files[0];
+      if (!file) return;
+      const img = new Image();
+      img.onload = () => {
+        const skala = Math.min(1, 1600 / img.width);
+        const c = document.createElement("canvas");
+        c.width = img.width * skala; c.height = img.height * skala;
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        panggil("unggahGambar", [token, c.toDataURL("image/jpeg", 0.85), file.name],
+          url => { f.elements[inp.dataset.untuk].value = url; pesan("Foto terunggah. Klik Simpan."); }, $("simpan"));
+        URL.revokeObjectURL(img.src);
+      };
+      img.onerror = () => pesan("Foto tidak bisa dibaca. Gunakan JPG atau PNG.");
+      img.src = URL.createObjectURL(file);
+    });
+    f.onsubmit = e => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(f));
+      if (o.id) data.id = o.id;
+      const args = tab === "Pengaturan" ? [token, data] : [token, tab, data];
+      panggil(tab === "Pengaturan" ? "simpanPengaturan" : "simpan", args,
+        db => { muatData(db); daftar(); pesan("Tersimpan."); }, $("simpan"));
+    };
+  }
+</script>
+
+</body>
+</html>
